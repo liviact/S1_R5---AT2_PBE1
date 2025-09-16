@@ -4,18 +4,29 @@ const PORT = 8081;
 
 app.use(express.json());
 
-app.post('/usuarios', (req, res) => {
+app.post('/alunos', (req, res) => {
     try {
-        const { nome, senha, email } = req.body;
-        console.log(nome, senha, email);
-        if (!senha || senha.length < 4 || !nome || nome.length < 3 || !email || !email.includes("@") ) {
-            return res.status(400).send("Os dados enviados são inválidos ou pagina inexistente!")
-        } else {
-            res.status(201).json({ message: 'usuário criado com sucesso' });
-        }
+        const nome = req.body.nome;
+        const [...notas] = req.body.notas;
+        console.log(notas);
+
+        const soma = notas.reduce((acumulador, valorAtual) => {
+            console.log(valorAtual)
+            if (typeof valorAtual !== "number" || isNaN(valorAtual)) {
+                throw new Error(`Valor inválido encontrado: ${valorAtual}`);
+            }
+            return acumulador + valorAtual;
+
+        },0);
+
+        const media = soma / notas.length;
+        const situacao = media < 6 ? "Reprovado" : "Aprovado";
+
+        res.status(201).json({ message: `Olá, ${nome}! A média das notas é ${media}. Sua situação é: ${situacao}` });
+
     } catch (error) {
         console.error(`erro:`, error)
-        res.status(500).json({ errorMessage: error });
+        res.status(500).json({ errorMessage: error.message });
     }
 
 });
