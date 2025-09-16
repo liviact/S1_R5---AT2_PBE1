@@ -6,17 +6,16 @@ app.use(express.json());
 
 app.post('/soma', (req, res) => {
     try {
-        const [...numeros] = req.body.numeros;
-        
+        const numeros = req.body.numeros;
 
         const soma = numeros.reduce((acumulador, valorAtual) => {
-            console.log(valorAtual)
-            if (typeof valorAtual !== "number" || isNaN(valorAtual)) {
-                throw new Error(`Valor inválido encontrado: ${valorAtual}`);
-            }
-            return acumulador + valorAtual;
+          
+            if (typeof valorAtual === "number" && !isNaN(valorAtual)) {
+                return acumulador + valorAtual;
 
-        },0);
+            }
+            return acumulador;
+        }, 0);
 
 
         res.status(201).json({ message: `Olá, A soma dos numeros é ${soma}.` });
