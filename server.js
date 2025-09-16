@@ -4,13 +4,12 @@ const PORT = 8081;
 
 app.use(express.json());
 
-app.post('/alunos', (req, res) => {
+app.post('/soma', (req, res) => {
     try {
-        const nome = req.body.nome;
-        const [...notas] = req.body.notas;
-        console.log(notas);
+        const [...numeros] = req.body.numeros;
+        
 
-        const soma = notas.reduce((acumulador, valorAtual) => {
+        const soma = numeros.reduce((acumulador, valorAtual) => {
             console.log(valorAtual)
             if (typeof valorAtual !== "number" || isNaN(valorAtual)) {
                 throw new Error(`Valor inválido encontrado: ${valorAtual}`);
@@ -19,10 +18,8 @@ app.post('/alunos', (req, res) => {
 
         },0);
 
-        const media = soma / notas.length;
-        const situacao = media < 6 ? "Reprovado" : "Aprovado";
 
-        res.status(201).json({ message: `Olá, ${nome}! A média das notas é ${media}. Sua situação é: ${situacao}` });
+        res.status(201).json({ message: `Olá, A soma dos numeros é ${soma}.` });
 
     } catch (error) {
         console.error(`erro:`, error)
